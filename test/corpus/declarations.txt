@@ -1,0 +1,286 @@
+================================================================================
+Ontology block with core declarations
+================================================================================
+
+ontology MiniIC {
+  concept Device;
+  term Core : Device;
+  order Severity { critical, major, minor, };
+  unit Watts;
+  identity AbstractDevice.device_id complete;
+  classify MANAGED_DEVICES by unified_status : DeviceStatus;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ontology_block
+    name: (identifier)
+    decl: (concept_declaration
+      name: (identifier))
+    decl: (term_declaration
+      name: (identifier)
+      base: (identifier))
+    decl: (order_declaration
+      name: (identifier)
+      val: (identifier)
+      val: (identifier)
+      val: (identifier))
+    decl: (unit_declaration
+      name: (identifier))
+    decl: (identity_declaration
+      trait_name: (identifier)
+      field_name: (identifier)
+      mod: (identifier))
+    decl: (classify_declaration
+      subset_name: (identifier)
+      field_name: (identifier)
+      domain_name: (identifier))))
+
+================================================================================
+Ontology header form with domain, codec, and enum_map
+================================================================================
+
+ontology HeaderForm;
+
+domain Base : Text;
+
+domain Status {
+  complete;
+  other physical;
+  term Active of Parent::Live zh="在线";
+  term Idle zh="空闲";
+  concept Running zh="运行中" = Active | Idle;
+  order Active < Idle;
+}
+
+default codec for Status : Integer {
+  Active = 1 | 2;
+  Idle = -1;
+  otherwise Idle;
+}
+
+codec StatusText for Status : Text {
+  Active = "active" | "up";
+}
+
+enum_map LegacyStatus {
+  Active => "'A'",
+  Idle => "'I'"
+}
+
+enum_map MapStatus from Status -> TargetStatus {
+  Active = TargetActive;
+  Idle = none;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (ontology_header
+    name: (identifier))
+  (domain_declaration
+    name: (identifier)
+    base: (identifier))
+  (domain_declaration
+    name: (identifier)
+    item: (domain_flag_item
+      flag: (identifier))
+    item: (domain_option_item
+      key: (identifier)
+      val: (identifier))
+    item: (domain_term_item
+      name: (identifier)
+      parent_domain: (identifier)
+      parent_term: (identifier)
+      meta_key: (identifier)
+      meta_val: (string
+        (string_content)))
+    item: (domain_term_item
+      name: (identifier)
+      meta_key: (identifier)
+      meta_val: (string
+        (string_content)))
+    item: (domain_concept_item
+      name: (identifier)
+      meta_key: (identifier)
+      meta_val: (string
+        (string_content))
+      alt: (identifier)
+      alt: (identifier))
+    item: (domain_order_item
+      term: (identifier)
+      term: (identifier)))
+  (codec_declaration
+    domain_name: (identifier)
+    wire_ty: (identifier)
+    item: (codec_entry_item
+      key: (identifier)
+      wire: (integer)
+      wire: (integer))
+    item: (codec_entry_item
+      key: (identifier)
+      wire: (integer))
+    item: (codec_otherwise_item
+      fallback: (identifier)))
+  (codec_declaration
+    name: (identifier)
+    domain_name: (identifier)
+    wire_ty: (identifier)
+    item: (codec_entry_item
+      key: (identifier)
+      wire: (string
+        (string_content))
+      wire: (string
+        (string_content))))
+  (enum_map_declaration
+    name: (identifier)
+    entry: (enum_entry
+      key: (identifier)
+      wire: (string
+        (string_content)))
+    entry: (enum_entry
+      key: (identifier)
+      wire: (string
+        (string_content))))
+  (enum_map_declaration
+    name: (identifier)
+    src_dom: (identifier)
+    dst_dom: (identifier)
+    entry: (enum_map_assign
+      key: (identifier)
+      target: (identifier))
+    entry: (enum_map_assign
+      key: (identifier)
+      target: (identifier))))
+
+================================================================================
+Bare declarations: extension, subset, trait, impl, unionset
+================================================================================
+
+extension FC_EXT from "fc_switch" {
+  key (id from "id");
+  port_count : Integer? from "portNum";
+}
+
+subset Managed of Devices where "$alias.status = 'MANAGED'";
+subset FanSlot of Slot where function_type == Fan;
+subset ImplDevices of AllDevices where implements(Entity) {
+  sortable name;
+}
+
+trait Entity {
+  grain (entity_id);
+  assert unique (entity_id);
+  entity_id : Text;
+  opt_val : Map(Text);
+  extra : Text?;
+}
+
+impl Entity for Devices where "$alias.active = 1" {
+  entity_id = device_id using IdCodec;
+  extra = none;
+}
+
+unionset AllDevices of Entity {
+  key (device_id);
+  arm Routers as IsRouter distinct;
+  member Devices;
+  member Kpi via R_KPI {
+    entity_id = right.entity_id;
+    val = left.val;
+  }
+  resolve owner_name via owner.name;
+  device_id : Text;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (extension_declaration
+    name: (identifier)
+    table: (string
+      (string_content))
+    item: (key_item
+      col: (identifier)
+      sql_col: (string
+        (string_content)))
+    item: (field_item
+      name: (identifier)
+      ty: (identifier)
+      from_col: (string
+        (string_content))))
+  (subset_declaration
+    name: (identifier)
+    parent: (identifier)
+    pred: (string
+      (string_content)))
+  (subset_declaration
+    name: (identifier)
+    parent: (identifier)
+    pred_eq: (subset_pred_eq
+      field: (identifier)
+      val: (identifier)))
+  (subset_declaration
+    name: (identifier)
+    parent: (identifier)
+    pred_impl: (subset_pred_implements
+      trait_name: (identifier))
+    item: (sortable_item
+      field: (identifier)))
+  (trait_declaration
+    name: (identifier)
+    item: (grain_item
+      col: (identifier))
+    item: (assert_unique_item
+      col: (identifier))
+    field: (trait_field
+      name: (identifier)
+      ty: (identifier))
+    field: (trait_field
+      name: (identifier)
+      ty: (identifier)
+      ty_arg: (identifier))
+    field: (trait_field
+      name: (identifier)
+      ty: (identifier)))
+  (impl_declaration
+    trait_name: (identifier)
+    ds_name: (identifier)
+    guard: (string
+      (string_content))
+    map: (impl_map
+      tfield: (identifier)
+      dfield: (identifier)
+      codec_name: (identifier))
+    map: (impl_map
+      tfield: (identifier)
+      dfield: (identifier)))
+  (unionset_declaration
+    name: (identifier)
+    trait_name: (identifier)
+    item: (key_item
+      col: (identifier))
+    item: (union_arm_item
+      arm_ds: (identifier)
+      arm_trait: (identifier))
+    item: (union_member_item
+      ds: (identifier))
+    item: (union_member_via_item
+      ds: (identifier)
+      rel: (identifier)
+      assign: (union_assign
+        lhs: (identifier)
+        rhs_side: (identifier)
+        rhs_field: (identifier))
+      assign: (union_assign
+        lhs: (identifier)
+        rhs_side: (identifier)
+        rhs_field: (identifier)))
+    item: (union_resolve_item
+      alias: (identifier)
+      role: (identifier)
+      field: (identifier))
+    item: (field_item
+      name: (identifier)
+      ty: (identifier))))

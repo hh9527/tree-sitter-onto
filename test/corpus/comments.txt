@@ -1,0 +1,44 @@
+================================================================================
+Line comments, nested block comments, and string escapes
+================================================================================
+
+// line comment
+ontology Comments {
+  /* outer /* inner */ tail */
+  /**/
+  /***/
+  /* a*b/c */
+  concept Device;
+  dataset Esc from "a\"b\\c\nd" {
+    key (id);
+    id : Text;
+  }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (line_comment)
+  (ontology_block
+    name: (identifier)
+    (block_comment)
+    (block_comment)
+    (block_comment)
+    (block_comment)
+    decl: (concept_declaration
+      name: (identifier))
+    decl: (dataset_declaration
+      name: (identifier)
+      table: (string
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content)
+        (escape_sequence)
+        (string_content))
+      item: (key_item
+        col: (identifier))
+      item: (field_item
+        name: (identifier)
+        ty: (identifier)))))

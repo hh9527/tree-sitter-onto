@@ -1,0 +1,4 @@
+ontology Bad {
+  /* outer /* inner */
+  concept Device;
+}

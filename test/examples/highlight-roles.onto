@@ -1,0 +1,76 @@
+// Line comment covering highlight roles
+/* outer /* nested */ block comment */
+ontology RolesDemo;
+
+concept Device;
+term Core : Device;
+order Priority { high, medium, low, };
+unit Watts;
+identity AbstractDevice.device_id complete;
+classify MANAGED_DEVICES by status : DeviceStatus;
+
+domain DeviceStatus {
+  complete;
+  other physical;
+  term Normal of ParentStatus::Up zh="正常";
+  term Fault zh="故障\n严重";
+  concept Healthy zh="健康" = Normal;
+  order Normal < Fault;
+}
+
+default codec StatusWire for DeviceStatus : Integer {
+  Normal = 1 | 2;
+  Fault = -1;
+  otherwise Fault;
+}
+
+enum_map StatusMap from DeviceStatus -> DeviceStatus {
+  Normal = Normal;
+  Fault = none;
+}
+
+dataset Devices from "devices" {
+  key (id from "row_id");
+  subject (hostname) determines (site_id);
+  grain (id);
+  assert unique (id);
+  candidate_key (hostname);
+  policy hostname (filter, sort);
+  sortable hostname;
+  private internal_id;
+  default hostname;
+  reference_only legacy_ref;
+  derive ip_v4 = ipv4(ip_address) unit Watts metric ip_metric policy (filter);
+  resolve owner_id via DEV_OWNER.id;
+  power : Int? from "pwr" nullable additive (id) col "pwr_w" using StatusWire unit Watts metric power_watts calculations (sum) allow (mean, max);
+}
+
+extension DevicesExt from "devices_ext" {
+  key (id);
+  extra : Text?;
+}
+
+subset Managed of Devices where status == Normal;
+subset ImplDev of AllDevices where implements(Entity);
+
+trait Entity {
+  grain (entity_id);
+  entity_id : Text;
+}
+
+impl Entity for Devices where "$alias.active = 1" {
+  entity_id = id;
+}
+
+unionset AllDevices of Entity {
+  arm Devices as Entity distinct;
+  member Devices;
+  member DevicesExt via DEV_EXT {
+    entity_id = right.id;
+  }
+  resolve owner_name via owner.name;
+}
+
+relation DEV_EXT : Devices -> DevicesExt (one_to_one) on (id = id) optional;
+relation DEV_OWNER : Devices.id -> DevicesExt.(id, extra) optional empty_as_missing roles(owner, owned) where left.kind == "A" & right.status != Fault;
+relation DEV_CHAIN : via Devices -> DevicesExt (reverse DEV_EXT within Managed where kind == "core") roles(src, dst);

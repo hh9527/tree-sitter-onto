@@ -1,0 +1,110 @@
+================================================================================
+Dataset items and field modifiers
+================================================================================
+
+dataset Server from "server_tbl" {
+  key (id from "row_id", tenant_id);
+  subject (hostname) determines (site_id, region);
+  subject (sn);
+  grain (id);
+  assert unique (ori_res_id);
+  candidate_key (sn);
+  policy name (filter_eq, group, sort);
+  sortable serial_number;
+  private type_id;
+  default name;
+  reference_only reported_device_id;
+  derive ip_v4 = ipv4(ip_address, 0, "v4") unit Units metric ip_metric policy (filter);
+  resolve access_id via ACCESS_DEVICE.device_id;
+  resolve cls via DEVICE_CLS using ResourceClass(ServerRack, ServerBlade);
+  power : Int? from "pwr" nullable additive (res_id) col "pwr_w" using PowerCodec unit Watts metric power_watts calculations (sum, mean) allow (mean, min, max);
+  raw_list : List(Text) additive;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (dataset_declaration
+    name: (identifier)
+    table: (string
+      (string_content))
+    item: (key_item
+      col: (identifier)
+      sql_col: (string
+        (string_content))
+      col: (identifier))
+    item: (subject_item
+      lhs: (identifier)
+      rhs: (identifier)
+      rhs: (identifier))
+    item: (subject_item
+      lhs: (identifier))
+    item: (grain_item
+      col: (identifier))
+    item: (assert_unique_item
+      col: (identifier))
+    item: (candidate_key_item
+      col: (identifier))
+    item: (policy_item
+      field: (identifier)
+      cap: (identifier)
+      cap: (identifier)
+      cap: (identifier))
+    item: (sortable_item
+      field: (identifier))
+    item: (private_item
+      field: (identifier))
+    item: (default_field_item
+      field: (identifier))
+    item: (reference_only_item
+      field: (identifier))
+    item: (derive_item
+      name: (identifier)
+      expr: (derive_call
+        callee: (identifier)
+        arg: (identifier)
+        arg: (integer)
+        arg: (string
+          (string_content)))
+      unit_name: (identifier)
+      metric_name: (identifier)
+      cap: (identifier))
+    item: (resolve_item
+      name: (identifier)
+      target: (identifier)
+      field: (identifier))
+    item: (resolve_item
+      name: (identifier)
+      target: (identifier)
+      dom: (identifier)
+      term: (identifier)
+      term: (identifier))
+    item: (field_item
+      name: (identifier)
+      ty: (identifier)
+      from_col: (string
+        (string_content))
+      mod: (nullable_mod)
+      mod: (additive_mod
+        axis: (identifier))
+      mod: (col_mod
+        col: (string
+          (string_content)))
+      mod: (using_mod
+        target: (identifier))
+      mod: (unit_mod
+        target: (identifier))
+      mod: (metric_mod
+        target: (identifier))
+      mod: (calculations_mod
+        tok: (identifier)
+        tok: (identifier))
+      mod: (allow_mod
+        tok: (identifier)
+        tok: (identifier)
+        tok: (identifier)))
+    item: (field_item
+      name: (identifier)
+      ty: (identifier)
+      ty_arg: (identifier)
+      mod: (additive_mod))))

@@ -1,0 +1,4 @@
+# legacy comment not allowed
+ontology Bad {
+  concept Device;
+}

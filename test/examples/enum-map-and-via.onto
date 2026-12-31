@@ -1,0 +1,62 @@
+/* Adapted from SqlGenTest in ontoc/tests/ontoc_e2e.telora */
+ontology SqlGenTest {
+  domain Dom { term Alpha; term Beta; }
+  default codec for Dom : Text { Alpha = "A"; Beta = "B"; }
+  domain SrcCls { term C1; term C2; }
+  default codec for SrcCls : Text { C1 = "c1"; C2 = "c2"; }
+  domain TgtCls { term T1; term T2; }
+  default codec for TgtCls : Text { T1 = "t1"; T2 = "t2"; }
+  enum_map MapCls from SrcCls -> TgtCls { C1 = T1; C2 = T2; }
+
+  trait Entity {
+    entity_id: Text;
+    dom: Dom;
+    cls: TgtCls?;
+    extra: Text?;
+    grain(entity_id);
+  }
+  trait Managed {
+    ref_id: Text;
+    alt_ref: Text?;
+  }
+  dataset A from "tbl_a" {
+    id: Text;
+    raw_cls: SrcCls?;
+    grain(id);
+  }
+  domain BKind { term Main; term Sub; }
+  default codec for BKind : Text { Main = "main"; Sub = "sub"; }
+  dataset B from "tbl_b" {
+    bid: Text;
+    kind: BKind;
+    sn: Text?;
+    grain(bid);
+  }
+  subset B_SUB of B where kind == Sub;
+  impl Entity for A { entity_id = id; dom = Alpha; cls = raw_cls using MapCls; extra = none; }
+  impl Entity for B { entity_id = bid; dom = Beta; cls = none; extra = sn; }
+  impl Managed for A { ref_id = id; alt_ref = none; }
+  impl Managed for B_SUB { ref_id = bid; alt_ref = sn; }
+
+  unionset ALL_E of Entity { member A; member B; }
+  subset MGD_E of ALL_E where implements(Managed);
+
+  dataset K from "tbl_k" { res_id: Text; val: Int?; grain(res_id); }
+  relation R_K: K.res_id -> ALL_E.entity_id optional;
+  unionset SAMPLES {
+    member K via R_K { entity_id = right.entity_id; dom = right.dom; val = left.val; }
+  }
+
+  dataset TermRes from "tbl_term_r" {
+    id: Text;
+    target_ref: Text?;
+    resolve resolved_id via TERM_R_E.entity_id;
+    grain(id);
+  }
+  relation TERM_R_E: TermRes.target_ref -> ALL_E.entity_id optional empty_as_missing;
+
+  dataset Site from "tbl_site" { site_id: Text; site_name: Text?; grain(site_id); }
+  relation A_TO_SITE: A.id -> Site.site_id optional roles(a_site, none);
+  relation B_TO_SITE: B.sn -> Site.site_id optional roles(b_site, none);
+  relation ALL_E_SITE: via ALL_E -> Site (A_TO_SITE) | (B_TO_SITE) roles(site, none);
+}

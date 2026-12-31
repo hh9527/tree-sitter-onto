@@ -1,0 +1,81 @@
+================================================================================
+All three relation syntaxes
+================================================================================
+
+relation DEV_SITE : via ALL_DEVICES -> SITE (reverse SITE_DEV within Managed where kind == "core") | (ALT_SITE within Other where status != Active) roles(site, devices);
+
+relation device_site : Devices -> Sites (many_to_one) on (site_id = site_id, tenant_id = tenant_id) optional;
+
+relation MAIN_DEVICE : CURRENT_ALARM.reported_device_id -> MANAGED_DEVICES.(primary_ref, secondary_ref) | ALT_ALARM.dev_id -> MANAGED_DEVICES.id optional empty_as_missing roles(main_device, main_alarms) where (left.kind == "A" & right.status != Active) | left.flag == Yes;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (relation_declaration
+    name: (identifier)
+    from_ds: (identifier)
+    to_ds: (identifier)
+    via_branch: (via_branch
+      step: (via_step
+        rel: (identifier)
+        within_sub: (identifier)
+        w_lhs: (identifier)
+        w_rhs: (string
+          (string_content))))
+    via_branch: (via_branch
+      step: (via_step
+        rel: (identifier)
+        within_sub: (identifier)
+        w_lhs: (identifier)
+        w_rhs: (identifier)))
+    role_from: (identifier)
+    role_to: (identifier))
+  (relation_declaration
+    name: (identifier)
+    from_ds: (identifier)
+    to_ds: (identifier)
+    card: (identifier)
+    pair: (join_pair
+      left: (identifier)
+      right: (identifier))
+    pair: (join_pair
+      left: (identifier)
+      right: (identifier)))
+  (relation_declaration
+    name: (identifier)
+    rel_branch: (rel_branch
+      lhs: (rel_end
+        ds: (identifier)
+        col: (identifier))
+      rhs: (rel_end
+        ds: (identifier)
+        col: (identifier)
+        col: (identifier)))
+    rel_branch: (rel_branch
+      lhs: (rel_end
+        ds: (identifier)
+        col: (identifier))
+      rhs: (rel_end
+        ds: (identifier)
+        col: (identifier)))
+    role_from: (identifier)
+    role_to: (identifier)
+    where_pred: (rel_or_expr
+      term: (rel_and_expr
+        factor: (rel_atom_expr
+          inner: (rel_or_expr
+            term: (rel_and_expr
+              factor: (rel_atom_expr
+                side: (identifier)
+                field: (identifier)
+                rhs: (string
+                  (string_content)))
+              factor: (rel_atom_expr
+                side: (identifier)
+                field: (identifier)
+                rhs: (identifier))))))
+      term: (rel_and_expr
+        factor: (rel_atom_expr
+          side: (identifier)
+          field: (identifier)
+          rhs: (identifier))))))
