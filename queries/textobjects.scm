@@ -45,7 +45,6 @@
 (trait_field name: (_) @entry.inside)
 (impl_map) @entry.around
 (impl_map tfield: (_) @entry.inside)
-(key_item) @entry.around
 (subject_item) @entry.around
 (grain_item) @entry.around
 (policy_item) @entry.around
@@ -57,7 +56,6 @@
 (candidate_key_item) @entry.around
 (resolve_item) @entry.around
 (resolve_item name: (_) @entry.inside)
-(default_field_item) @entry.around
 (reference_only_item) @entry.around
 
 (union_arm_item) @entry.around

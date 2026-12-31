@@ -1225,10 +1225,6 @@
       "members": [
         {
           "type": "SYMBOL",
-          "name": "key_item"
-        },
-        {
-          "type": "SYMBOL",
           "name": "subject_item"
         },
         {
@@ -1265,129 +1261,11 @@
         },
         {
           "type": "SYMBOL",
-          "name": "default_field_item"
-        },
-        {
-          "type": "SYMBOL",
           "name": "reference_only_item"
         },
         {
           "type": "SYMBOL",
           "name": "field_item"
-        }
-      ]
-    },
-    "key_item": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "key"
-        },
-        {
-          "type": "STRING",
-          "value": "("
-        },
-        {
-          "type": "SEQ",
-          "members": [
-            {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "FIELD",
-                  "name": "col",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "identifier"
-                  }
-                },
-                {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SEQ",
-                      "members": [
-                        {
-                          "type": "STRING",
-                          "value": "from"
-                        },
-                        {
-                          "type": "FIELD",
-                          "name": "sql_col",
-                          "content": {
-                            "type": "SYMBOL",
-                            "name": "string"
-                          }
-                        }
-                      ]
-                    },
-                    {
-                      "type": "BLANK"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SEQ",
-                "members": [
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  },
-                  {
-                    "type": "SEQ",
-                    "members": [
-                      {
-                        "type": "FIELD",
-                        "name": "col",
-                        "content": {
-                          "type": "SYMBOL",
-                          "name": "identifier"
-                        }
-                      },
-                      {
-                        "type": "CHOICE",
-                        "members": [
-                          {
-                            "type": "SEQ",
-                            "members": [
-                              {
-                                "type": "STRING",
-                                "value": "from"
-                              },
-                              {
-                                "type": "FIELD",
-                                "name": "sql_col",
-                                "content": {
-                                  "type": "SYMBOL",
-                                  "name": "string"
-                                }
-                              }
-                            ]
-                          },
-                          {
-                            "type": "BLANK"
-                          }
-                        ]
-                      }
-                    ]
-                  }
-                ]
-              }
-            }
-          ]
-        },
-        {
-          "type": "STRING",
-          "value": ")"
-        },
-        {
-          "type": "STRING",
-          "value": ";"
         }
       ]
     },
@@ -2111,27 +1989,6 @@
               ]
             }
           ]
-        }
-      ]
-    },
-    "default_field_item": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "STRING",
-          "value": "default"
-        },
-        {
-          "type": "FIELD",
-          "name": "field",
-          "content": {
-            "type": "SYMBOL",
-            "name": "identifier"
-          }
-        },
-        {
-          "type": "STRING",
-          "value": ";"
         }
       ]
     },
@@ -3005,7 +2862,7 @@
         },
         {
           "type": "SYMBOL",
-          "name": "key_item"
+          "name": "grain_item"
         },
         {
           "type": "SYMBOL",

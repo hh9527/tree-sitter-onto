@@ -159,7 +159,7 @@ Bare declarations: extension, subset, trait, impl, unionset
 ================================================================================
 
 extension FC_EXT from "fc_switch" {
-  key (id from "id");
+  grain (id);
   port_count : Integer? from "portNum";
 }
 
@@ -183,7 +183,7 @@ impl Entity for Devices where "$alias.active = 1" {
 }
 
 unionset AllDevices of Entity {
-  key (device_id);
+  grain (device_id);
   arm Routers as IsRouter distinct;
   member Devices;
   member Kpi via R_KPI {
@@ -201,10 +201,8 @@ unionset AllDevices of Entity {
     name: (identifier)
     table: (string
       (string_content))
-    item: (key_item
-      col: (identifier)
-      sql_col: (string
-        (string_content)))
+    item: (grain_item
+      col: (identifier))
     item: (field_item
       name: (identifier)
       ty: (identifier)
@@ -259,7 +257,7 @@ unionset AllDevices of Entity {
   (unionset_declaration
     name: (identifier)
     trait_name: (identifier)
-    item: (key_item
+    item: (grain_item
       col: (identifier))
     item: (union_arm_item
       arm_ds: (identifier)

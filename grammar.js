@@ -284,7 +284,6 @@ module.exports = grammar({
     ),
 
     _dataset_item: $ => choice(
-      $.key_item,
       $.subject_item,
       $.grain_item,
       $.policy_item,
@@ -294,23 +293,8 @@ module.exports = grammar({
       $.assert_unique_item,
       $.candidate_key_item,
       $.resolve_item,
-      $.default_field_item,
       $.reference_only_item,
       $.field_item,
-    ),
-
-    key_item: $ => seq(
-      'key',
-      '(',
-      sep1(
-        seq(
-          field('col', $.identifier),
-          optional(seq('from', field('sql_col', $.string))),
-        ),
-        ',',
-      ),
-      ')',
-      ';',
     ),
 
     subject_item: $ => seq(
@@ -419,12 +403,6 @@ module.exports = grammar({
           ';',
         ),
       ),
-    ),
-
-    default_field_item: $ => seq(
-      'default',
-      field('field', $.identifier),
-      ';',
     ),
 
     reference_only_item: $ => seq(
@@ -585,7 +563,7 @@ module.exports = grammar({
 
     _unionset_item: $ => choice(
       $.union_arm_item,
-      $.key_item,
+      $.grain_item,
       $.union_member_via_item,
       $.union_member_item,
       $.union_resolve_item,

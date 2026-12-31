@@ -19,7 +19,6 @@
   "from"
   "dataset"
   "extension"
-  "key"
   "subject"
   "determines"
   "grain"
@@ -132,7 +131,6 @@
 (enum_map_assign target: (identifier) @constant)
 
 ; Dataset / extension / trait / impl / subset / unionset items
-(key_item col: (identifier) @variable.other.member)
 (subject_item lhs: (identifier) @variable.other.member)
 (subject_item rhs: (identifier) @variable.other.member)
 (grain_item col: (identifier) @variable.other.member)
@@ -142,7 +140,6 @@
 (private_item field: (identifier) @variable.other.member)
 (assert_unique_item col: (identifier) @variable.other.member)
 (candidate_key_item col: (identifier) @variable.other.member)
-(default_field_item field: (identifier) @variable.other.member)
 (reference_only_item field: (identifier) @variable.other.member)
 
 (derive_item name: (identifier) @variable.other.member)

@@ -10,7 +10,7 @@ ontology Comments {
   /* a*b/c */
   concept Device;
   dataset Esc from "a\"b\\c\nd" {
-    key (id);
+    grain (id);
     id : Text;
   }
 }
@@ -37,7 +37,7 @@ ontology Comments {
         (string_content)
         (escape_sequence)
         (string_content))
-      item: (key_item
+      item: (grain_item
         col: (identifier))
       item: (field_item
         name: (identifier)

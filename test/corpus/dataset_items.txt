@@ -3,7 +3,6 @@ Dataset items and field modifiers
 ================================================================================
 
 dataset Server from "server_tbl" {
-  key (id from "row_id", tenant_id);
   subject (hostname) determines (site_id, region);
   subject (sn);
   grain (id);
@@ -12,7 +11,6 @@ dataset Server from "server_tbl" {
   policy name (filter_eq, group, sort);
   sortable serial_number;
   private type_id;
-  default name;
   reference_only reported_device_id;
   derive ip_v4 = ipv4(ip_address, 0, "v4") unit Units metric ip_metric policy (filter);
   resolve access_id via ACCESS_DEVICE.device_id;
@@ -28,11 +26,6 @@ dataset Server from "server_tbl" {
     name: (identifier)
     table: (string
       (string_content))
-    item: (key_item
-      col: (identifier)
-      sql_col: (string
-        (string_content))
-      col: (identifier))
     item: (subject_item
       lhs: (identifier)
       rhs: (identifier)
@@ -53,8 +46,6 @@ dataset Server from "server_tbl" {
     item: (sortable_item
       field: (identifier))
     item: (private_item
-      field: (identifier))
-    item: (default_field_item
       field: (identifier))
     item: (reference_only_item
       field: (identifier))

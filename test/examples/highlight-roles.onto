@@ -30,7 +30,6 @@ enum_map StatusMap from DeviceStatus -> DeviceStatus {
 }
 
 dataset Devices from "devices" {
-  key (id from "row_id");
   subject (hostname) determines (site_id);
   grain (id);
   assert unique (id);
@@ -38,7 +37,6 @@ dataset Devices from "devices" {
   policy hostname (filter, sort);
   sortable hostname;
   private internal_id;
-  default hostname;
   reference_only legacy_ref;
   derive ip_v4 = ipv4(ip_address) unit Watts metric ip_metric policy (filter);
   resolve owner_id via DEV_OWNER.id;
@@ -46,7 +44,7 @@ dataset Devices from "devices" {
 }
 
 extension DevicesExt from "devices_ext" {
-  key (id);
+  grain (id);
   extra : Text?;
 }
 

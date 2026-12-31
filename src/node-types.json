@@ -270,10 +270,6 @@
             "named": true
           },
           {
-            "type": "default_field_item",
-            "named": true
-          },
-          {
             "type": "derive_item",
             "named": true
           },
@@ -283,10 +279,6 @@
           },
           {
             "type": "grain_item",
-            "named": true
-          },
-          {
-            "type": "key_item",
             "named": true
           },
           {
@@ -331,22 +323,6 @@
         "types": [
           {
             "type": "string",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "default_field_item",
-    "named": true,
-    "fields": {
-      "field": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
             "named": true
           }
         ]
@@ -790,10 +766,6 @@
             "named": true
           },
           {
-            "type": "default_field_item",
-            "named": true
-          },
-          {
             "type": "derive_item",
             "named": true
           },
@@ -803,10 +775,6 @@
           },
           {
             "type": "grain_item",
-            "named": true
-          },
-          {
-            "type": "key_item",
             "named": true
           },
           {
@@ -1105,32 +1073,6 @@
         "types": [
           {
             "type": "identifier",
-            "named": true
-          }
-        ]
-      }
-    }
-  },
-  {
-    "type": "key_item",
-    "named": true,
-    "fields": {
-      "col": {
-        "multiple": true,
-        "required": true,
-        "types": [
-          {
-            "type": "identifier",
-            "named": true
-          }
-        ]
-      },
-      "sql_col": {
-        "multiple": true,
-        "required": false,
-        "types": [
-          {
-            "type": "string",
             "named": true
           }
         ]
@@ -1831,10 +1773,6 @@
             "named": true
           },
           {
-            "type": "default_field_item",
-            "named": true
-          },
-          {
             "type": "derive_item",
             "named": true
           },
@@ -1844,10 +1782,6 @@
           },
           {
             "type": "grain_item",
-            "named": true
-          },
-          {
-            "type": "key_item",
             "named": true
           },
           {
@@ -2255,7 +2189,7 @@
             "named": true
           },
           {
-            "type": "key_item",
+            "type": "grain_item",
             "named": true
           },
           {
@@ -2624,10 +2558,6 @@
   {
     "type": "integer",
     "named": true
-  },
-  {
-    "type": "key",
-    "named": false
   },
   {
     "type": "line_comment",

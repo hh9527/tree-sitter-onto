@@ -1,0 +1,4 @@
+dataset D from "t" {
+  id: Text;
+  key(id);
+}

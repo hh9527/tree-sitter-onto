@@ -11,7 +11,6 @@
   (impl_declaration)
   (unionset_declaration)
   (union_member_via_item)
-  (key_item)
   (subject_item)
   (grain_item)
   (policy_item)
